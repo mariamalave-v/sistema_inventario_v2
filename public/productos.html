@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | Sistema de Inventario</title>
+    <link href="/css/output.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 min-h-screen text-slate-900">
+
+    <div id="sidebar-container"></div>
+
+    <div class="lg:pl-64 min-h-screen flex flex-col">
+        <div id="mobile-header-container"></div>
+
+        <main class="flex-1 p-6 lg:p-10 space-y-8">
+
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800">Gestión de productos</h1>
+                    <p class="text-sm text-slate-500">Administra el catálogo y existencias.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="openModal()"
+                        class="btn bg-blue-600 text-white hover:bg-blue-500 shadow-sm shadow-blue-200">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        Nuevo producto
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="relative max-w-md">
+                <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+                <input type="text" id="search-input" placeholder="Buscar por nombre o código..."
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-100 transition">
+            </div>
+
+            <!-- Table -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr
+                                class="bg-slate-50 border-b border-slate-100 text-xs uppercase tracking-wider text-slate-500">
+                                <th class="px-6 py-4 font-semibold">Código</th>
+                                <th class="px-6 py-4 font-semibold">Producto</th>
+                                <th class="px-6 py-4 font-semibold text-center">Stock</th>
+                                <th class="px-6 py-4 font-semibold text-right">Precio</th>
+                                <th class="px-6 py-4 font-semibold text-right">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100" id="products-list">
+                            <tr>
+                                <td colspan="5" class="p-8 text-center text-slate-500">Cargando productos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="product-modal" class="fixed inset-0 z-[100] hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
+
+        <!-- Content -->
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
+                <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                    <h3 class="font-bold text-slate-800" id="modal-title">Nuevo Producto</h3>
+                    <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <form id="product-form" class="p-6 overflow-y-auto space-y-5">
+                    <input type="hidden" id="product-id">
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-semibold uppercase text-slate-500">Código</label>
+                            <input type="text" id="code" name="code" required class="input">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-semibold uppercase text-slate-500">Presentación</label>
+                            <select id="presentation" name="presentation" class="input">
+                                <option value="Unidad">Unidad</option>
+                                <option value="Gramo">Gramo</option>
+                                <option value="Kilo">Kilo</option>
+                                <option value="Litro">Litro</option>
+                                <option value="Caja">Caja</option>
+                                <option value="Paquete">Paquete</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold uppercase text-slate-500">Nombre del Producto</label>
+                        <input type="text" id="name" name="name" required class="input">
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-semibold uppercase text-slate-500">Precio</label>
+                            <input type="number" id="price" name="price" step="0.01" required class="input text-right"
+                                placeholder="0.00">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-semibold uppercase text-slate-500">Stock</label>
+                            <input type="number" id="stock" name="stock" class="input text-center" value="0">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-semibold uppercase text-slate-500">Min</label>
+                            <input type="number" id="min_stock" name="min_stock" class="input text-center" value="5">
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex gap-3">
+                        <button type="button" onclick="closeModal()"
+                            class="flex-1 btn bg-slate-100 text-slate-700 hover:bg-slate-200">Cancelar</button>
+                        <button type="submit"
+                            class="flex-1 btn bg-blue-600 text-white hover:bg-blue-500 shadow-lg shadow-blue-200">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/products.js" type="module"></script>
+</body>
+
+</html>
