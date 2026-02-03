@@ -1,6 +1,6 @@
-<div class="flex items-end justify-between pb-6 border-b border-gray-200">
-    <h2 class="text-2xl font-semibold text-slate-700">Resumen general de las operaciones</h2>
-    <div class="text-sm font-medium text-slate-500 italic bg-white px-4 py-2 rounded-lg border border-slate-100 shadow-sm">
+<div class="flex items-end justify-between pb-6 border-b border-gray-300">
+    <h2 class="text-2xl font-black text-slate-800 tracking-tight">Resumen general de las operaciones</h2>
+    <div class="text-sm font-medium text-slate-500 italic bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm">
 <?php
 $meses = [
     1 => 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
@@ -30,8 +30,9 @@ echo ucfirst($dia_semana) . ', ' . $dia . ' de ' . $mes . ' de ' . $anio;
         <div class="flex-1">
             <table class="w-full text-left">
                 <thead>
-                    <tr class="text-slate-400 text-[10px] uppercase tracking-widest bg-slate-50/50 border-b border-slate-100">
+                    <tr class="text-slate-400 text-[10px] uppercase tracking-widest bg-slate-50/50 border-b border-slate-200">
                         <th class="px-5 py-3 font-semibold">Producto</th>
+                        <th class="px-5 py-3 font-semibold">Marca</th>
                         <th class="px-5 py-3 font-semibold text-center">Pres.</th>
                         <th class="px-5 py-3 font-semibold text-center">Stock</th>
                         <th class="px-5 py-3 font-semibold text-right">Mín.</th>
@@ -40,7 +41,7 @@ echo ucfirst($dia_semana) . ', ' . $dia . ' de ' . $mes . ' de ' . $anio;
                 <tbody class="divide-y divide-slate-100">
                     <?php if (empty($lowStockAlerts)): ?>
                     <tr>
-                        <td colspan="4" class="px-5 py-8 text-center text-slate-500 text-sm">
+                        <td colspan="5" class="px-5 py-8 text-center text-slate-500 text-sm">
                             <i data-lucide="check-circle" class="w-8 h-8 mx-auto mb-2 text-green-500"></i>
                             No hay alertas de bajo stock
                         </td>
@@ -52,6 +53,7 @@ echo ucfirst($dia_semana) . ', ' . $dia . ' de ' . $mes . ' de ' . $anio;
                                 <div class="font-medium text-slate-900"><?php echo htmlspecialchars($prod['nombre']); ?></div>
                                 <div class="text-[10px] text-slate-400 font-mono"><?php echo htmlspecialchars($prod['id']); ?></div>
                             </td>
+                            <td class="px-5 py-4 text-slate-600 font-medium"><?php echo htmlspecialchars($prod['marca'] ?? 'Sin marca'); ?></td>
                             <td class="px-5 py-4 text-center text-slate-500 font-medium"><?php echo htmlspecialchars($prod['presentacion']); ?></td>
                             <td class="px-5 py-4 text-center font-bold text-red-600 italic"><?php echo $prod['stock']; ?></td>
                             <td class="px-5 py-4 text-right text-slate-600 font-medium"><?php echo $prod['minimo']; ?></td>
@@ -61,13 +63,13 @@ echo ucfirst($dia_semana) . ', ' . $dia . ' de ' . $mes . ' de ' . $anio;
                 </tbody>
             </table>
         </div>
-        <a href="?view=bajo-stock" class="p-3 text-center text-xs font-bold text-orange-600 hover:bg-orange-50 border-t border-orange-100 transition-colors flex items-center justify-center gap-1">
+        <a href="?view=bajo-stock" class="p-3 text-center text-xs font-bold text-orange-600 hover:bg-orange-50 border-t border-orange-200 transition-colors flex items-center justify-center gap-1">
             VER ALERTAS CRÍTICAS <i data-lucide="chevron-right" class="w-4 h-4"></i>
         </a>
     </div>
 
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col">
-        <div class="p-5 flex items-center justify-between shrink-0 border-b border-slate-100">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-300 flex flex-col">
+        <div class="p-5 flex items-center justify-between shrink-0 border-b border-slate-200">
             <div class="flex items-center gap-2 text-slate-800">
                 <i data-lucide="arrow-up-right" class="text-blue-500 w-4 h-4"></i>
                 <h3 class="font-bold uppercase tracking-tighter text-sm">Movimientos Recientes</h3>
@@ -76,7 +78,7 @@ echo ucfirst($dia_semana) . ', ' . $dia . ' de ' . $mes . ' de ' . $anio;
         <div class="flex-1">
             <table class="w-full text-left">
                 <thead>
-                    <tr class="text-slate-400 text-[10px] uppercase tracking-widest bg-slate-50/50 border-b border-slate-100">
+                    <tr class="text-slate-400 text-[10px] uppercase tracking-widest bg-slate-50/50 border-b border-slate-200">
                         <th class="px-5 py-3 font-semibold">Producto</th>
                         <th class="px-5 py-3 font-semibold text-center whitespace-nowrap">Tipo</th>
                         <th class="px-5 py-3 font-semibold text-center">Cant.</th>
@@ -104,7 +106,7 @@ echo ucfirst($dia_semana) . ', ' . $dia . ' de ' . $mes . ' de ' . $anio;
                                     <i data-lucide="arrow-down-left" class="w-2.5 h-2.5"></i> Entrada
                                 </span>
                                 <?php else: ?>
-                                <span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-orange-50 text-orange-700 font-black text-[9px] uppercase border border-orange-100">
+                                <span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-orange-50 text-orange-700 font-black text-[9px] uppercase border border-orange-200">
                                     <i data-lucide="arrow-up-right" class="w-2.5 h-2.5"></i> Salida
                                 </span>
                                 <?php endif; ?>
@@ -117,14 +119,14 @@ echo ucfirst($dia_semana) . ', ' . $dia . ' de ' . $mes . ' de ' . $anio;
                 </tbody>
             </table>
         </div>
-        <a href="?view=informes" class="p-3 text-center text-xs font-bold text-blue-600 hover:bg-blue-50 border-t border-slate-100 transition-colors flex items-center justify-center gap-1">
+        <a href="?view=informes" class="p-3 text-center text-xs font-bold text-blue-600 hover:bg-blue-50 border-t border-slate-200 transition-colors flex items-center justify-center gap-1">
             VER HISTORIAL DE MOVIMIENTOS <i data-lucide="chevron-right" class="w-4 h-4"></i>
         </a>
     </div>
 </div>
 
-<div class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col">
-    <div class="p-5 flex items-center justify-between shrink-0 border-b border-slate-100 bg-slate-50/30">
+<div class="bg-white rounded-xl shadow-sm border border-slate-300 flex flex-col">
+    <div class="p-5 flex items-center justify-between shrink-0 border-b border-slate-200 bg-slate-50/30">
         <div class="flex items-center gap-2 text-slate-800">
             <i data-lucide="shopping-cart" class="text-green-600 w-4 h-4"></i>
             <h3 class="font-bold uppercase tracking-tighter text-sm">Últimas Ventas Realizadas</h3>
@@ -133,7 +135,7 @@ echo ucfirst($dia_semana) . ', ' . $dia . ' de ' . $mes . ' de ' . $anio;
     <div class="flex-1 overflow-x-auto">
         <table class="w-full text-left">
             <thead>
-                <tr class="text-slate-400 text-[10px] uppercase tracking-widest bg-slate-50/50 border-b border-slate-100">
+                <tr class="text-slate-400 text-[10px] uppercase tracking-widest bg-slate-50/50 border-b border-slate-200">
                     <th class="px-8 py-3 font-semibold">ID Factura</th>
                     <th class="px-8 py-3 font-semibold">Cliente</th>
                     <th class="px-8 py-3 font-semibold">Productos</th>
@@ -163,7 +165,7 @@ echo ucfirst($dia_semana) . ', ' . $dia . ' de ' . $mes . ' de ' . $anio;
             </tbody>
         </table>
     </div>
-    <a href="?view=informes" class="p-3 text-center text-xs font-bold text-green-700 hover:bg-green-50 border-t border-slate-100 transition-colors flex items-center justify-center gap-1">
+    <a href="?view=informes" class="p-3 text-center text-xs font-bold text-green-700 hover:bg-green-50 border-t border-slate-200 transition-colors flex items-center justify-center gap-1">
         VER REGISTRO COMPLETO DE VENTAS <i data-lucide="chevron-right" class="w-4 h-4"></i>
     </a>
 </div>

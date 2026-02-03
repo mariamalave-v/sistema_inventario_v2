@@ -8,66 +8,60 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const dbPath = path.join(__dirname, '../../database.db');
-
-// Enable verbose mode
 const sqlite = sqlite3.verbose();
 const db = new sqlite.Database(dbPath);
 
 export function initializeDB() {
-    console.log('Initializing Database...');
+    console.log('Initializing Database with NEW Schema...');
     const schemaPath = path.join(__dirname, 'schema.sql');
 
     try {
         const schema = fs.readFileSync(schemaPath, 'utf-8');
-
-        // sqlite3 exec runs all queries in the string
         db.exec(schema, (err) => {
             if (err) {
                 console.error('Schema initialization failed:', err);
                 return;
             }
-            console.log('Database Initialized.');
-            seedAdmin();
+            console.log('Database Schema Applied.');
+            seedData();
         });
     } catch (e) {
         console.error('Error reading schema file:', e);
     }
 }
 
-function seedAdmin() {
-    db.get("SELECT count(*) as count FROM users", (err, row) => {
-        if (err) {
-            console.error('Error querying users:', err);
-            return;
-        }
+async function seedData() {
+    db.get("SELECT count(*) as count FROM usuarios", async (err, row) => {
+        if (err || (row && row.count > 0)) return;
 
-        if (row.count === 0) {
-            console.log('Seeding admin user...');
-            const password = 'admin123';
-            const saltRounds = 10;
+        console.log('Seeding administrative data...');
 
-            bcrypt.hash(password, saltRounds, (err, hash) => {
-                if (err) {
-                    console.error('Error hashing password:', err);
-                    return;
-                }
+        try {
+            // Roles
+            db.run("INSERT OR IGNORE INTO roles (id, nombre, descripcion) VALUES (1, 'Administrador', 'Acceso completo')");
+            db.run("INSERT OR IGNORE INTO roles (id, nombre, descripcion) VALUES (2, 'Operador', 'Registro y reportes')");
 
-                const stmt = db.prepare("INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)");
-                stmt.run("Administrador", "admin@sistema.com", hash, "admin", (err) => {
-                    if (err) {
-                        console.error('Error inserting admin:', err);
-                    } else {
-                        console.log('Admin user seeded: admin@sistema.com / admin123');
+            // Admin User (Admin123!)
+            const hash = await bcrypt.hash('Admin123!', 10);
+            db.run(
+                "INSERT INTO usuarios (nombres, apellidos, username, email, password_hash) VALUES (?, ?, ?, ?, ?)",
+                ["María", "Alejandra", "admin", "admin@sistema.com", hash],
+                function (err) {
+                    if (err) console.error("Seed admin error:", err);
+                    else {
+                        const userId = this.lastID;
+                        console.log('Admin user seeded: admin / Admin123!');
+                        // Link to role
+                        db.run("INSERT INTO usuario_roles (id_usuario, id_rol) VALUES (?, 1)", [userId]);
                     }
-                    stmt.finalize();
-                });
-            });
+                }
+            );
+        } catch (e) {
+            console.error('Seed process error:', e);
         }
     });
 }
 
-// Convert common methods to promises for easier async/await usage in controllers
-// This is a minimal wrapper.
 export const query = (sql, params = []) => {
     return new Promise((resolve, reject) => {
         db.all(sql, params, (err, rows) => {
@@ -95,4 +89,4 @@ export const run = (sql, params = []) => {
     });
 };
 
-export default { query, get, run };
+export default { query, get, run, initializeDB };

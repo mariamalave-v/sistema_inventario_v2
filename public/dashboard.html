@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | Sistema de Inventario</title>
+    <title>Inicio | Sistema de Inventario</title>
     <link href="/css/output.css" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
@@ -19,9 +19,9 @@
         <main class="flex-1 p-6 lg:p-10 space-y-8">
 
             <!-- Dashboard Content Recreated from PHP View -->
-            <div class="flex items-end justify-between pb-6 border-b border-gray-200">
+            <div class="flex items-end justify-between pb-6 border-b-2 border-slate-500">
                 <h2 class="text-2xl font-semibold text-slate-700">Resumen general de las operaciones</h2>
-                <div class="text-sm font-medium text-slate-500 italic bg-white px-4 py-2 rounded-lg border border-slate-100 shadow-sm"
+                <div class="text-sm font-medium text-slate-500 italic bg-white px-4 py-2 rounded-lg border-2 border-slate-500 shadow-sm"
                     id="current-date">
                     Cargando fecha...
                 </div>
@@ -29,9 +29,9 @@
 
             <div class="grid lg:grid-cols-2 gap-8">
                 <!-- Low Stock -->
-                <div class="bg-white rounded-xl shadow-sm border-2 border-orange-300 flex flex-col">
+                <div class="bg-white rounded-xl shadow-sm border-2 border-slate-900 flex flex-col">
                     <div
-                        class="p-5 flex items-center justify-between shrink-0 border-b border-orange-50 bg-orange-50/30">
+                        class="p-5 flex items-center justify-between shrink-0 border-b-2 border-slate-500 bg-orange-50/30">
                         <div class="flex items-center gap-2 text-orange-700">
                             <i data-lucide="alert-triangle" class="w-5 h-5"></i>
                             <h3 class="font-bold uppercase tracking-tighter text-sm">Alertas de Bajo Stock</h3>
@@ -41,8 +41,9 @@
                         <table class="w-full text-left">
                             <thead>
                                 <tr
-                                    class="text-slate-400 text-[10px] uppercase tracking-widest bg-slate-50/50 border-b border-slate-100">
+                                    class="text-slate-600 text-[10px] uppercase tracking-widest bg-slate-50 border-b-2 border-slate-500">
                                     <th class="px-5 py-3 font-semibold">Producto</th>
+                                    <th class="px-5 py-3 font-semibold">Marca</th>
                                     <th class="px-5 py-3 font-semibold text-center">Pres.</th>
                                     <th class="px-5 py-3 font-semibold text-center">Stock</th>
                                     <th class="px-5 py-3 font-semibold text-right">Mín.</th>
@@ -50,20 +51,20 @@
                             </thead>
                             <tbody class="divide-y divide-slate-100" id="low-stock-list">
                                 <tr>
-                                    <td colspan="4" class="p-4 text-center">Cargando...</td>
+                                    <td colspan="5" class="p-4 text-center">Cargando...</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
-                    <a href="/productos.html?filter=low"
-                        class="p-3 text-center text-xs font-bold text-orange-600 hover:bg-orange-50 border-t border-orange-100 transition-colors flex items-center justify-center gap-1">
+                    <a href="/bajo-stock.html"
+                        class="p-3 text-center text-xs font-bold text-orange-600 hover:bg-orange-50 border-t-2 border-slate-500 transition-colors flex items-center justify-center gap-1">
                         VER ALERTAS CRÍTICAS <i data-lucide="chevron-right" class="w-4 h-4"></i>
                     </a>
                 </div>
 
                 <!-- Recent Movements -->
-                <div class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col">
-                    <div class="p-5 flex items-center justify-between shrink-0 border-b border-slate-100">
+                <div class="bg-white rounded-xl shadow-sm border-2 border-slate-900 flex flex-col">
+                    <div class="p-5 flex items-center justify-between shrink-0 border-b-2 border-slate-500">
                         <div class="flex items-center gap-2 text-slate-800">
                             <i data-lucide="arrow-up-right" class="text-blue-500 w-4 h-4"></i>
                             <h3 class="font-bold uppercase tracking-tighter text-sm">Movimientos Recientes</h3>
@@ -73,7 +74,7 @@
                         <table class="w-full text-left">
                             <thead>
                                 <tr
-                                    class="text-slate-400 text-[10px] uppercase tracking-widest bg-slate-50/50 border-b border-slate-100">
+                                    class="text-slate-600 text-[10px] uppercase tracking-widest bg-slate-50 border-b-2 border-slate-500">
                                     <th class="px-5 py-3 font-semibold">Producto</th>
                                     <th class="px-5 py-3 font-semibold text-center whitespace-nowrap">Tipo</th>
                                     <th class="px-5 py-3 font-semibold text-center">Cant.</th>
@@ -88,15 +89,15 @@
                         </table>
                     </div>
                     <a href="/informes.html"
-                        class="p-3 text-center text-xs font-bold text-blue-600 hover:bg-blue-50 border-t border-slate-100 transition-colors flex items-center justify-center gap-1">
+                        class="p-3 text-center text-xs font-bold text-blue-600 hover:bg-blue-50 border-t-2 border-slate-500 transition-colors flex items-center justify-center gap-1">
                         VER HISTORIAL DE MOVIMIENTOS <i data-lucide="chevron-right" class="w-4 h-4"></i>
                     </a>
                 </div>
             </div>
 
             <!-- Recent Sales Section (Added) -->
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col">
-                <div class="p-5 flex items-center justify-between shrink-0 border-b border-slate-100 bg-slate-50/30">
+            <div class="bg-white rounded-xl shadow-sm border-2 border-slate-900 flex flex-col">
+                <div class="p-5 flex items-center justify-between shrink-0 border-b-2 border-slate-500 bg-slate-50/30">
                     <div class="flex items-center gap-2 text-slate-800">
                         <i data-lucide="shopping-cart" class="text-green-600 w-4 h-4"></i>
                         <h3 class="font-bold uppercase tracking-tighter text-sm">Últimas Ventas Realizadas</h3>
@@ -122,7 +123,7 @@
                     </table>
                 </div>
                 <a href="/sales.html"
-                    class="p-3 text-center text-xs font-bold text-green-700 hover:bg-green-50 border-t border-slate-100 transition-colors flex items-center justify-center gap-1">
+                    class="p-3 text-center text-xs font-bold text-green-700 hover:bg-green-50 border-t-2 border-slate-500 transition-colors flex items-center justify-center gap-1">
                     VER REGISTRO COMPLETO DE VENTAS <i data-lucide="chevron-right" class="w-4 h-4"></i>
                 </a>
             </div>

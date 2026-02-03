@@ -7,6 +7,12 @@ import { initializeDB } from './db/index.js';
 import authRoutes from './routes/auth.js';
 import dashboardRoutes from './routes/dashboard.js';
 import productRoutes from './routes/products.js';
+import movementRoutes from './routes/movements.js';
+import supplierRoutes from './routes/suppliers.js';
+import categoryRoutes from './routes/categories.js';
+import brandRoutes from './routes/brands.js';
+import unitRoutes from './routes/units.js';
+import reportRoutes from './routes/reports.js';
 
 dotenv.config();
 
@@ -28,6 +34,12 @@ app.use(express.static(path.join(__dirname, '../public')));
 app.use('/api/auth', authRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/products', productRoutes);
+app.use('/api/movements', movementRoutes);
+app.use('/api/suppliers', supplierRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/api/brands', brandRoutes);
+app.use('/api/units', unitRoutes);
+app.use('/api/reports', reportRoutes);
 
 app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', timestamp: new Date() });

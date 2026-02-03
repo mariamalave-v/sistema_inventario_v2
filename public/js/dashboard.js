@@ -8,7 +8,8 @@ initLayout();
 
 // Date
 const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-document.getElementById('current-date').textContent = new Date().toLocaleDateString('es-ES', dateOptions);
+const dateString = new Date().toLocaleDateString('es-ES', dateOptions);
+document.getElementById('current-date').textContent = dateString.charAt(0).toUpperCase() + dateString.slice(1);
 
 // Load Data
 async function loadDashboard() {
@@ -20,7 +21,7 @@ async function loadDashboard() {
         if (data.lowStock.length === 0) {
             lowStockList.innerHTML = `
                 <tr>
-                    <td colspan="4" class="px-5 py-8 text-center text-slate-500 text-sm">
+                    <td colspan="5" class="px-5 py-8 text-center text-slate-500 text-sm">
                         <i data-lucide="check-circle" class="w-8 h-8 mx-auto mb-2 text-green-500"></i>
                         No hay alertas de bajo stock
                     </td>
@@ -32,6 +33,7 @@ async function loadDashboard() {
                         <div class="font-medium text-slate-900">${p.name}</div>
                         <div class="text-[10px] text-slate-400 font-mono">${p.code || ''}</div>
                     </td>
+                    <td class="px-5 py-4 text-slate-600 font-medium">${p.brand}</td>
                     <td class="px-5 py-4 text-center text-slate-500 font-medium">${p.presentation || '-'}</td>
                     <td class="px-5 py-4 text-center font-bold text-red-600 italic">${p.stock}</td>
                     <td class="px-5 py-4 text-right text-slate-600 font-medium">${p.min_stock}</td>

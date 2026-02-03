@@ -10,15 +10,21 @@ router.post('/login', async (req, res) => {
     console.log(`Login attempt for: ${identifier}`);
 
     try {
-        // Find user by email
-        const user = await db.get('SELECT * FROM users WHERE email = ?', [identifier]);
+        // Find user by email or username (new requirement)
+        const user = await db.get(
+            'SELECT * FROM usuarios WHERE email = ? OR username = ?',
+            [identifier, identifier]
+        );
 
         if (!user) {
-            console.log('User not found in DB');
+            console.log('User not found');
             return res.status(401).json({ error: 'Credenciales inválidas' });
         }
 
-        // Verify password
+        if (!user.activo) {
+            return res.status(401).json({ error: 'Usuario inactivo' });
+        }
+
         const match = await bcrypt.compare(password, user.password_hash);
 
         if (!match) {
@@ -26,9 +32,14 @@ router.post('/login', async (req, res) => {
             return res.status(401).json({ error: 'Credenciales inválidas' });
         }
 
+        // Update last access
+        await db.run('UPDATE usuarios SET ultimo_acceso = datetime("now") WHERE id = ?', [user.id]);
+
         console.log('Login successful');
-        // Return user info
-        res.json({ success: true, user: { id: user.id, name: user.name, email: user.email, role: user.role } });
+        res.json({
+            success: true,
+            user: { id: user.id, name: user.nombres, email: user.email, username: user.username }
+        });
 
     } catch (error) {
         console.error('Login Exception:', error);

@@ -7,26 +7,40 @@ router.get('/summary', async (req, res) => {
     try {
         // Low Stock Alerts
         const lowStock = await db.query(
-            'SELECT * FROM products WHERE stock <= min_stock LIMIT 5'
+            `SELECT p.*, m.nombre as marca_nombre 
+             FROM productos p 
+             LEFT JOIN marcas m ON p.id_marca = m.id 
+             WHERE p.stock_actual <= p.stock_minimo 
+             LIMIT 5`
         );
 
         // Recent Movements
         const movements = await db.query(
-            `SELECT m.id, p.name as producto, p.code as producto_codigo, m.type as tipo, m.quantity as cantidad, m.date as fecha 
-             FROM movements m 
-             JOIN products p ON m.product_id = p.id 
-             ORDER BY m.date DESC LIMIT 5`
-        );
-
-        // Sales Summary (Mock/Real)
-        const sales = await db.query(
-            'SELECT * FROM sales ORDER BY date DESC LIMIT 5'
+            `SELECT m.id, p.nombre as producto, p.codigo_producto, m.tipo_movimiento as tipo, m.cantidad, m.fecha 
+             FROM movimientos m 
+             JOIN productos p ON m.id_producto = p.id 
+             ORDER BY m.fecha DESC LIMIT 5`
         );
 
         res.json({
-            lowStock,
-            recentMovements: movements,
-            salesSummary: sales
+            lowStock: lowStock.map(p => ({
+                id: p.id,
+                name: p.nombre,
+                brand: p.marca_nombre || 'Sin marca',
+                code: p.codigo_producto,
+                stock: p.stock_actual,
+                min_stock: p.stock_minimo,
+                presentation: p.unidad_medida
+            })),
+            recentMovements: movements.map(m => ({
+                id: m.id,
+                producto: m.producto,
+                producto_codigo: m.codigo_producto,
+                tipo: m.tipo,
+                cantidad: m.cantidad,
+                fecha: m.fecha
+            })),
+            salesSummary: [] // Sales logic would need update to match new schema if implemented
         });
 
     } catch (error) {

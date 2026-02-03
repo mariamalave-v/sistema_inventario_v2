@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bajo Stock | Sistema de Inventario</title>
+    <link href="/css/output.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 min-h-screen text-slate-900">
+
+    <div id="sidebar-container"></div>
+
+    <div class="lg:pl-64 min-h-screen flex flex-col">
+        <div id="mobile-header-container"></div>
+
+        <main class="flex-1 p-6 lg:p-10 space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+
+            <div
+                class="relative p-5 bg-gradient-to-r from-orange-50 to-orange-50/50 rounded-xl shadow-sm border-2 border-slate-900 overflow-hidden">
+                <div class="absolute -right-4 -top-4 w-20 h-20 bg-orange-200/30 rounded-full"></div>
+                <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-orange-100/20 rounded-full"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                    <div class="space-y-0.5">
+                        <div class="flex items-center gap-2">
+                            <div class="p-2 bg-white/90 rounded-lg shadow-sm border border-orange-200">
+                                <i data-lucide="alert-triangle" class="w-5 h-5 text-orange-500"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-orange-700">
+                                Control de Reposición
+                            </h2>
+                        </div>
+                        <p class="text-xs text-orange-600/80 font-medium uppercase tracking-wider">
+                            Alertas de Stock Crítico
+                        </p>
+                    </div>
+
+                    <div
+                        class="flex-shrink-0 bg-gradient-to-r from-orange-500 to-orange-400 text-white px-4 py-2 rounded-lg font-bold text-xs shadow-sm hover:shadow transition-all flex items-center gap-1.5">
+                        <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                        <span id="product-count" class="whitespace-nowrap">0 PRODUCTOS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border-2 border-slate-900 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr
+                                class="text-slate-600 text-[10px] font-bold uppercase tracking-wider bg-orange-50 border-b-2 border-slate-500">
+                                <th class="px-6 py-3">Identificador / Producto</th>
+                                <th class="px-4 py-3 text-center">Presentación</th>
+                                <th class="px-4 py-3 text-center">Stock Actual</th>
+                                <th class="px-4 py-3 text-center">Stock Mínimo</th>
+                                <th class="px-6 py-3 text-right">Déficit</th>
+                            </tr>
+                        </thead>
+                        <tbody id="low-stock-list" class="divide-y-2 divide-slate-200">
+                            <tr>
+                                <td colspan="5" class="px-6 py-12 text-center text-slate-500">
+                                    <i data-lucide="loader-2"
+                                        class="w-10 h-10 mx-auto mb-3 text-orange-300 animate-spin"></i>
+                                    <p class="text-sm font-medium">Cargando alertas de stock...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-6 bg-slate-50 border-t-2 border-slate-500 flex items-center justify-between">
+                    <p class="text-xs text-slate-500 italic font-medium">
+                        * El déficit representa la cantidad necesaria para alcanzar el stock mínimo configurado.
+                    </p>
+                    <a href="/proveedores.html"
+                        class="flex items-center gap-2 bg-slate-900 text-white px-6 py-2.5 rounded-lg font-bold text-xs uppercase tracking-widest hover:bg-slate-800 transition-all">
+                        <i data-lucide="truck" class="w-4 h-4"></i> Contactar Proveedores
+                    </a>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="/js/bajo-stock.js" type="module"></script>
+</body>
+
+</html>

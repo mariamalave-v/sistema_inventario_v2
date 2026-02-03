@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proveedores | Sistema de Inventario</title>
+    <link href="/css/output.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 min-h-screen text-slate-900">
+
+    <div id="sidebar-container"></div>
+
+    <div class="lg:pl-64 min-h-screen flex flex-col">
+        <div id="mobile-header-container"></div>
+
+        <main class="flex-1 p-6 lg:p-10 space-y-12">
+
+            <div class="space-y-6">
+                <div
+                    class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-slate-500 pb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="users" class="text-blue-600"></i> Lista de Proveedores
+                        </h2>
+                        <p class="text-sm text-slate-500 italic">Directorio actual de aliados comerciales.
+                        </p>
+                    </div>
+                    <div class="flex-1 max-w-md">
+                        <div class="relative group">
+                            <i data-lucide="search"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4 group-focus-within:text-blue-500 transition-colors"></i>
+                            <input type="text" id="supplier-search"
+                                placeholder="Buscar proveedor por nombre o contacto..."
+                                class="w-full pl-10 pr-4 py-2 bg-white border-2 border-slate-500 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none focus:border-blue-500 transition-all shadow-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border-2 border-slate-900 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr
+                                    class="text-slate-600 text-[10px] uppercase tracking-widest bg-slate-50 border-b-2 border-slate-500">
+                                    <th class="px-6 py-4 font-semibold">Empresa / ID</th>
+                                    <th class="px-6 py-4 font-semibold">Contacto Directo</th>
+                                    <th class="px-6 py-4 font-semibold">Ubicación / Dirección</th>
+                                    <th class="px-6 py-4 font-semibold text-center">Productos</th>
+                                    <th class="px-6 py-4 text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="suppliers-list" class="divide-y divide-slate-300">
+                                <tr>
+                                    <td colspan="5" class="px-6 py-12 text-center text-slate-500">
+                                        <i data-lucide="loader-2"
+                                            class="w-12 h-12 mx-auto mb-3 text-slate-300 animate-spin"></i>
+                                        <p class="text-sm font-medium">Cargando proveedores...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="flex items-center gap-3 border-b-2 border-slate-500 pb-4">
+                    <div class="bg-blue-100 p-2 rounded-lg text-blue-600">
+                        <i data-lucide="user-plus" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Registrar Nuevo Proveedor</h2>
+                        <p class="text-xs text-slate-500 italic uppercase tracking-wider font-semibold">Formulario de
+                            Alta</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border-2 border-slate-500 shadow-sm overflow-hidden">
+                    <form id="supplier-form">
+                        <div class="p-8 space-y-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-6 border-b-2 border-slate-400">
+                                <div class="md:col-span-2">
+                                    <label
+                                        class="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2">Nombre
+                                        Comercial de la Empresa</label>
+                                    <div class="relative">
+                                        <i data-lucide="briefcase"
+                                            class="absolute left-3 top-3.5 text-slate-400 w-4 h-4"></i>
+                                        <input type="text" id="nombre" name="nombre" required
+                                            placeholder="Ej: Distribuidora Nacional C.A."
+                                            class="w-full pl-10 pr-4 py-3 bg-slate-50 border-2 border-slate-500 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none font-medium">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2">Nombre
+                                        de Persona de Contacto</label>
+                                    <div class="relative">
+                                        <i data-lucide="user"
+                                            class="absolute left-3 top-3.5 text-slate-400 w-4 h-4"></i>
+                                        <input type="text" id="contacto" name="contacto" placeholder="Ej: Juan Pérez"
+                                            class="w-full pl-10 pr-4 py-3 bg-slate-50 border-2 border-slate-500 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none font-medium">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2">Teléfono
+                                        / Celular</label>
+                                    <div class="relative">
+                                        <i data-lucide="phone"
+                                            class="absolute left-3 top-3.5 text-slate-400 w-4 h-4"></i>
+                                        <input type="text" id="telefono" name="telefono" placeholder="0412-0000000"
+                                            class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-400 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none font-mono">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2">Correo
+                                        Electrónico</label>
+                                    <div class="relative">
+                                        <i data-lucide="mail"
+                                            class="absolute left-3 top-3.5 text-slate-400 w-4 h-4"></i>
+                                        <input type="email" id="correo" name="correo"
+                                            placeholder="proveedor@ejemplo.com"
+                                            class="w-full pl-10 pr-4 py-3 bg-slate-50 border-2 border-slate-500 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none font-medium">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="md:col-span-2">
+                                    <label
+                                        class="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2">Dirección
+                                        Fiscal / Ubicación</label>
+                                    <div class="relative">
+                                        <i data-lucide="map-pin"
+                                            class="absolute left-3 top-3.5 text-slate-400 w-4 h-4"></i>
+                                        <input type="text" id="direccion" name="direccion"
+                                            placeholder="Calle, Sector, Ciudad, Estado"
+                                            class="w-full pl-10 pr-4 py-3 bg-slate-50 border-2 border-slate-500 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none font-medium italic">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-6 border-t-2 border-slate-500 flex items-center justify-end gap-3">
+                            <button type="reset"
+                                class="flex items-center gap-2 bg-white hover:bg-red-50 text-slate-600 hover:text-red-600 px-6 py-2.5 rounded-lg font-bold text-sm transition-all border-2 border-slate-500 hover:border-red-200">
+                                <i data-lucide="eraser" class="w-4 h-4"></i> Limpiar Formulario
+                            </button>
+                            <button type="submit"
+                                class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-8 py-2.5 rounded-lg font-bold text-sm transition-all shadow-md active:scale-95 transition-all">
+                                <i data-lucide="save" class="w-4 h-4"></i> Registrar Proveedor
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="/js/proveedores.js" type="module"></script>
+</body>
+
+</html>

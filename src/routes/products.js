@@ -6,7 +6,19 @@ const router = express.Router();
 // GET All Products
 router.get('/', async (req, res) => {
     try {
-        const products = await db.query('SELECT * FROM products ORDER BY created_at DESC');
+        const products = await db.query(`
+            SELECT 
+                p.*, 
+                c.nombre as categoria_nombre, 
+                m.nombre as marca_nombre,
+                pr.nombre as proveedor_nombre,
+                (SELECT MAX(fecha_vencimiento) FROM movimientos WHERE id_producto = p.id) as fecha_vencimiento
+            FROM productos p
+            LEFT JOIN categorias c ON p.id_categoria = c.id
+            LEFT JOIN marcas m ON p.id_marca = m.id
+            LEFT JOIN proveedores pr ON p.id_proveedor = pr.id
+            ORDER BY p.id DESC
+        `);
         res.json(products);
     } catch (error) {
         console.error('Error fetching products:', error);
@@ -14,74 +26,113 @@ router.get('/', async (req, res) => {
     }
 });
 
-// GET Single Product
-router.get('/:id', async (req, res) => {
-    try {
-        const product = await db.get('SELECT * FROM products WHERE id = ?', [req.params.id]);
-        if (!product) return res.status(404).json({ error: 'Producto no encontrado' });
-        res.json(product);
-    } catch (error) {
-        console.error('Error fetching product:', error);
-        res.status(500).json({ error: 'Error al obtener el producto' });
-    }
-});
-
-// CREATE Product
+// CREATE Product (Upgraded)
 router.post('/', async (req, res) => {
-    const { code, name, presentation, price, stock, min_stock } = req.body;
+    const {
+        codigo_producto,
+        nombre,
+        id_categoria,
+        id_marca,
+        id_proveedor,
+        unidad_medida,
+        precio_costo,
+        precio_venta,
+        stock_actual,
+        stock_minimo,
+        tamano
+    } = req.body;
 
-    // Basic validation
-    if (!code || !name || !price) {
-        return res.status(400).json({ error: 'Faltan campos obligatorios' });
+    if (!codigo_producto || !nombre) {
+        return res.status(400).json({ error: 'Código y nombre son requeridos' });
     }
 
     try {
         const result = await db.run(
-            `INSERT INTO products (code, name, presentation, price, stock, min_stock) 
-             VALUES (?, ?, ?, ?, ?, ?)`,
-            [code, name, presentation, price, stock || 0, min_stock || 5]
+            `INSERT INTO productos (
+                codigo_producto, nombre, id_categoria, id_marca, id_proveedor, 
+                unidad_medida, precio_costo, precio_venta, stock_actual, stock_minimo, tamano
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+                codigo_producto,
+                nombre,
+                id_categoria || null,
+                id_marca || null,
+                id_proveedor || null,
+                unidad_medida || 'unidades',
+                precio_costo || 0,
+                precio_venta || 0,
+                stock_actual || 0,
+                stock_minimo || 0,
+                tamano || null
+            ]
         );
-        res.json({ success: true, id: result.id, message: 'Producto creado correctamente' });
+        res.json({ success: true, id: result.id });
     } catch (error) {
         console.error('Error creating product:', error);
-        if (error.code === 'SQLITE_CONSTRAINT') {
-            return res.status(400).json({ error: 'El código del producto ya existe' });
-        }
-        res.status(500).json({ error: 'Error al crear el producto' });
+        res.status(500).json({ error: 'Error al crear producto' });
     }
 });
 
 // UPDATE Product
 router.put('/:id', async (req, res) => {
-    const { code, name, presentation, price, stock, min_stock } = req.body;
+    const {
+        codigo_producto,
+        nombre,
+        id_categoria,
+        id_marca,
+        id_proveedor,
+        unidad_medida,
+        precio_costo,
+        precio_venta,
+        stock_actual,
+        stock_minimo,
+        tamano
+    } = req.body;
     const { id } = req.params;
 
     try {
         await db.run(
-            `UPDATE products 
-             SET code = ?, name = ?, presentation = ?, price = ?, stock = ?, min_stock = ? 
+            `UPDATE productos SET 
+                codigo_producto = ?, 
+                nombre = ?, 
+                id_categoria = ?, 
+                id_marca = ?, 
+                id_proveedor = ?, 
+                unidad_medida = ?, 
+                precio_costo = ?, 
+                precio_venta = ?, 
+                stock_actual = ?, 
+                stock_minimo = ?,
+                tamano = ? 
              WHERE id = ?`,
-            [code, name, presentation, price, stock, min_stock, id]
+            [
+                codigo_producto,
+                nombre,
+                id_categoria || null,
+                id_marca || null,
+                id_proveedor || null,
+                unidad_medida,
+                precio_costo,
+                precio_venta,
+                stock_actual,
+                stock_minimo,
+                tamano,
+                id
+            ]
         );
-        res.json({ success: true, message: 'Producto actualizado correctamente' });
+        res.json({ success: true, message: 'Producto actualizado' });
     } catch (error) {
         console.error('Error updating product:', error);
-        if (error.code === 'SQLITE_CONSTRAINT') {
-            return res.status(400).json({ error: 'El código del producto ya existe en otro registro' });
-        }
-        res.status(500).json({ error: 'Error al actualizar el producto' });
+        res.status(500).json({ error: 'Error al actualizar producto' });
     }
 });
 
-// DELETE Product
 router.delete('/:id', async (req, res) => {
     try {
-        // Optional: Check for movement history logic could prevent deletion
-        await db.run('DELETE FROM products WHERE id = ?', [req.params.id]);
-        res.json({ success: true, message: 'Producto eliminado' });
+        await db.run('DELETE FROM productos WHERE id = ?', [req.params.id]);
+        res.json({ success: true });
     } catch (error) {
-        console.error('Error deleting product:', error);
-        res.status(500).json({ error: 'Error al eliminar el producto' });
+        res.status(500).json({ error: 'Error al eliminar' });
     }
 });
 

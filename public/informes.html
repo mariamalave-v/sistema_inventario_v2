@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informes | Sistema de Inventario</title>
+    <link href="/css/output.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 min-h-screen text-slate-900">
+
+    <div id="sidebar-container"></div>
+
+    <div class="lg:pl-64 min-h-screen flex flex-col">
+        <div id="mobile-header-container"></div>
+
+        <main class="flex-1 p-6 lg:p-10 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+
+            <div
+                class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-slate-500 pb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="bar-chart-3" class="text-blue-600"></i> Informes de Ganancias
+                    </h2>
+                    <p class="text-sm text-slate-500 italic">Análisis financiero detallado de ingresos y rentabilidad.
+                    </p>
+                </div>
+
+                <div class="flex bg-slate-100 p-1 rounded-xl border-2 border-slate-500">
+                    <button data-period="diario"
+                        class="period-btn flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all bg-white text-blue-600 shadow-sm">
+                        <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> DIARIO
+                    </button>
+                    <button data-period="semanal"
+                        class="period-btn flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-500 hover:text-slate-700">
+                        <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> SEMANAL
+                    </button>
+                    <button data-period="mensual"
+                        class="period-btn flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-500 hover:text-slate-700">
+                        <i data-lucide="calendar-range" class="w-3.5 h-3.5"></i> MENSUAL
+                    </button>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl border-2 border-slate-900 shadow-sm">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Ventas</p>
+                    <div class="flex items-center justify-between">
+                        <h3 id="total-ventas" class="text-2xl font-black text-slate-900">$0.00</h3>
+                        <div class="bg-blue-50 p-2 rounded-lg text-blue-600">
+                            <i data-lucide="shopping-cart"></i>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-green-500 font-bold mt-2 flex items-center gap-1">
+                        <i data-lucide="trending-up"></i> +0% vs período anterior
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border-2 border-slate-900 shadow-sm">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Costos de Inversión
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <h3 id="total-costos" class="text-2xl font-black text-slate-900">$0.00</h3>
+                        <div class="bg-orange-50 p-2 rounded-lg text-orange-600">
+                            <i data-lucide="truck"></i>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-400 font-medium mt-2">Distribución de gastos</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border-2 border-blue-600 shadow-sm bg-blue-50/20">
+                    <p class="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-1">Ganancia Neta</p>
+                    <div class="flex items-center justify-between">
+                        <h3 id="ganancia-neta" class="text-2xl font-black text-blue-700">$0.00</h3>
+                        <div class="bg-blue-600 p-2 rounded-lg text-white">
+                            <i data-lucide="dollar-sign"></i>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-blue-500 font-bold mt-2">Margen de utilidad: <span
+                            id="margen-utilidad">0</span>%</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border-2 border-slate-900 shadow-sm">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Líder en Ventas</p>
+                    <div class="flex items-center justify-between">
+                        <h3 id="top-categoria" class="text-xl font-bold text-slate-800">--</h3>
+                        <div class="bg-purple-50 p-2 rounded-lg text-purple-600">
+                            <i data-lucide="tag" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-400 font-medium mt-2">Mayor rotación de inventario</p>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="bg-white rounded-xl border-2 border-slate-900 shadow-sm overflow-hidden">
+                <div class="px-6 py-4 bg-slate-50 border-b-2 border-slate-500">
+                    <h4 class="font-black text-slate-800 text-xs uppercase tracking-widest">Desglose por Departamento
+                    </h4>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr
+                                class="text-slate-600 text-[10px] uppercase tracking-widest border-b-2 border-slate-500 bg-slate-50">
+                                <th class="px-6 py-4 font-semibold">Categoría</th>
+                                <th class="px-6 py-4 font-semibold text-center">Ventas Totales</th>
+                                <th class="px-6 py-4 font-semibold text-center">Costo Mercancía</th>
+                                <th class="px-6 py-4 font-semibold text-center">Utilidad Bruta</th>
+                                <th class="px-6 py-4 font-semibold text-right">Rendimiento</th>
+                            </tr>
+                        </thead>
+                        <tbody id="breakdown-list" class="divide-y-2 divide-slate-100">
+                            <tr>
+                                <td colspan="5" class="px-6 py-12 text-center text-slate-400">
+                                    <i data-lucide="loader-2"
+                                        class="w-10 h-10 mx-auto mb-2 text-slate-300 animate-spin"></i>
+                                    <p class="text-sm">Cargando datos del informe...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="/js/informes.js" type="module"></script>
+</body>
+
+</html>
